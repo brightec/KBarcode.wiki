@@ -1,0 +1,30 @@
+<br />
+<img width="100" hspace="15" src="https://github.com/brightec/KBarcode/raw/master/LogoLarge.png">
+<br />
+<br />
+
+* [Getting Started](https://github.com/brightec/KBarcode/wiki/Home)
+  * [Download](https://github.com/brightec/KBarcode/wiki/Home#download)
+  * [Step by Step](https://github.com/brightec/KBarcode/wiki/Home#step-by-step)
+  * [Programmatically](https://github.com/brightec/KBarcode/wiki/Home#programmatically)
+* [Reference](https://github.com/brightec/KBarcode/wiki/Reference)
+  * [Permissions](https://github.com/brightec/KBarcode/wiki/Reference#permissions)
+  * [Java / Kotlin](https://github.com/brightec/KBarcode/wiki/Reference#java--kotlin------)
+  * [Android Architecture Components](https://github.com/brightec/KBarcode/wiki/Reference#android-architecture-components---)
+  * [Multiple Barcodes](https://github.com/brightec/KBarcode/wiki/Reference#multiple-barcodes)
+  * [Logging](https://github.com/brightec/KBarcode/wiki/Reference#logging)
+  * [Camera Errors](https://github.com/brightec/KBarcode/wiki/Reference#camera-errors)
+  * [Camera Facing](https://github.com/brightec/KBarcode/wiki/Reference#camera-facing)
+  * [Barcode Formats](https://github.com/brightec/KBarcode/wiki/Reference#barcode-formats)
+  * [Minimum Barcode Width](https://github.com/brightec/KBarcode/wiki/Reference#minimum-barcode-width)
+  * [Scale Type](https://github.com/brightec/KBarcode/wiki/Reference#scale-type)
+* [Sample](https://github.com/brightec/KBarcode/wiki/Sample)
+  * [Getting Started](https://github.com/brightec/KBarcode/wiki/Sample#getting-started)
+  * [Examples](https://github.com/brightec/KBarcode/wiki/Sample#examples)
+* [Troubleshooting](https://github.com/brightec/KBarcode/wiki/Troubleshooting)
+  * [Android Support Library Version](https://github.com/brightec/KBarcode/wiki/Troubleshooting#android-support-library-version)
+* [Under the Hood](https://github.com/brightec/KBarcode/wiki/Under-the-Hood)
+  * [Camera Source](https://github.com/brightec/KBarcode/wiki/Under-the-Hood#camera-source)
+  * [Recognising a Barcode](https://github.com/brightec/KBarcode/wiki/Under-the-Hood#recognising-a-barcode)
+  * [Camera Configuration](https://github.com/brightec/KBarcode/wiki/Under-the-Hood#camera-configuration)
+  * [Architecture](https://github.com/brightec/KBarcode/wiki/Under-the-Hood#architecture)
