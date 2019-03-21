@@ -9,6 +9,7 @@
   * [Programmatically](https://github.com/brightec/KBarcode/wiki/Home#programmatically)
 * [Reference](https://github.com/brightec/KBarcode/wiki/Reference)
   * [Permissions](https://github.com/brightec/KBarcode/wiki/Reference#permissions)
+  * [Manifest](https://github.com/brightec/KBarcode/wiki/Reference#manifest)
   * [Java / Kotlin](https://github.com/brightec/KBarcode/wiki/Reference#java--kotlin------)
   * [Android Architecture Components](https://github.com/brightec/KBarcode/wiki/Reference#android-architecture-components---)
   * [Multiple Barcodes](https://github.com/brightec/KBarcode/wiki/Reference#multiple-barcodes)

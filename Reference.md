@@ -6,6 +6,20 @@ Rather than complicating and diluting the library, we leave the task of requesti
 
 Resource: https://developer.android.com/training/permissions/requesting
 
+## Manifest
+
+The library declares
+```
+<uses-feature android:name="android.hardware.camera" android:required="false" />
+<uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+```
+
+If your app requires the barcode features, you should declare these features as required in your apps manifest
+```
+<uses-feature android:name="android.hardware.camera" />
+<uses-feature android:name="android.hardware.camera.autofocus" />
+```
+
 ## Java / Kotlin &nbsp; &nbsp; <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Duke_%28Java_mascot%29_waving.svg/568px-Duke_%28Java_mascot%29_waving.svg.png" height="24"/> &nbsp; &nbsp; <img src="https://upload.wikimedia.org/wikipedia/commons/7/74/Kotlin-logo.svg" height="24">
 
 This library is written almost exclusively in [Kotlin](https://kotlinlang.org/), but should be usable from both Kotlin and Java applications. Wherever possible we have tried to adhere to [Kotlin-Java interop guide](https://developer.android.com/kotlin/interop).
