@@ -14,11 +14,13 @@ The library declares
 <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
 ```
 
-If your app requires the barcode features, you should declare these features as required in your apps manifest
+If your app requires the barcode features, you should declare these features as required in your apps manifest, in order for the PlayStore to filter your listing to devices with a camera.
 ```
 <uses-feature android:name="android.hardware.camera" />
 <uses-feature android:name="android.hardware.camera.autofocus" />
 ```
+
+Resource: https://developer.android.com/guide/topics/manifest/uses-feature-element
 
 ## Java / Kotlin &nbsp; &nbsp; <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/Duke_%28Java_mascot%29_waving.svg/568px-Duke_%28Java_mascot%29_waving.svg.png" height="24"/> &nbsp; &nbsp; <img src="https://upload.wikimedia.org/wikipedia/commons/7/74/Kotlin-logo.svg" height="24">
 
