@@ -198,12 +198,12 @@ Available values:
 -  data - DATA_MATRIX, QR_CODE, PDF417, AZTEC
 -  ean - EAN_13, EAN_8
 
-Or you can your own selection programmatically
+Or you can choose your own selection programmatically
 ```
 barcodeView.setOptions(
   Options.Builder()
     .barcodeFormats(
-      arrayOf(
+      intArrayOf(
         Barcode.FORMAT_UPC_A, Barcode.FORMAT_UPC_E
       )
     )
@@ -213,7 +213,7 @@ barcodeView.setOptions(
 or
 ```
 barcodeView.setBarcodeFormats(
-  arrayOf(
+  intArrayOf(
     Barcode.FORMAT_UPC_A, Barcode.FORMAT_UPC_E
   )
 )
