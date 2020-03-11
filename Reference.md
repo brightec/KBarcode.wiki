@@ -81,13 +81,13 @@ Resource: https://developer.android.com/topic/libraries/architecture/lifecycle
 
 To receive barcodes you can simply observe the `LiveData` objects provided
 ```
-barcodeView.barcodes.observe(this, Observer { barcodes ->
+barcodeView.barcodes.observe(viewLifecycleOwner, Observer { barcodes ->
   // ...
 })
 ```
 or
 ```
-barcodeView.barcode.observe(this, Observer { barcode ->
+barcodeView.barcode.observe(viewLifecycleOwner, Observer { barcode ->
   // ...
 })
 ```
