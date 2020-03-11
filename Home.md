@@ -38,7 +38,7 @@ lifecycle.addObserver(barcodeView)
 
 Add an observer to the `BarcodeView` `LiveData`
 ```
-barcodeView.barcodes.observe(this, Observer { barcodes ->
+barcodeView.barcodes.observe(viewLifecycleOwner, Observer { barcodes ->
   // ...
 })
 ```
