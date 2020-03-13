@@ -64,3 +64,10 @@ barcodeView.setOptions(
 )
 frameContainer.addView(barcodeView)
 ```
+
+## ProGuard
+
+Depending on your usage/configuration you may need to add this to your `proguard-rules.pro`:
+```
+-keep class uk.co.brightec.kbarcode.** { *; }
+```
