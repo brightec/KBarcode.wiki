@@ -8,6 +8,7 @@
   * [Step by Step](https://github.com/brightec/KBarcode/wiki/Home#step-by-step)
   * [Programmatically](https://github.com/brightec/KBarcode/wiki/Home#programmatically)
   * [ProGuard](https://github.com/brightec/KBarcode/wiki/Home#proguard)
+  * [Permissions](https://github.com/brightec/KBarcode/wiki#permissions)
 * [Reference](https://github.com/brightec/KBarcode/wiki/Reference)
   * [Permissions](https://github.com/brightec/KBarcode/wiki/Reference#permissions)
   * [Manifest](https://github.com/brightec/KBarcode/wiki/Reference#manifest)
