@@ -71,3 +71,7 @@ Depending on your usage/configuration you may need to add this to your `proguard
 ```
 -keep class uk.co.brightec.kbarcode.** { *; }
 ```
+
+## Permissions
+
+You will need to handle camera permissions within your application. Checkout [this](https://github.com/brightec/KBarcode/wiki/Reference#permissions) section of the wiki.
