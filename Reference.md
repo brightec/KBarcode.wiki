@@ -166,7 +166,7 @@ app:cameraFacing="back"
 
 Available values: `front`, `back` or `external`
 
-*external - Only available in Android.M*
+*`external` - Only available in Android.M*
 
 or
 ```
@@ -179,6 +179,28 @@ barcodeView.setOptions(
 or
 ```
 barcodeView.setCameraFacing(CameraCharacteristics.LENS_FACING_BACK)
+```
+
+## Camera Flash Mode
+
+You can request different camera flash modes
+```
+app:cameraFacing="torch"
+```
+
+Available values: `off`, `single` or `torch`
+
+or
+```
+barcodeView.setOptions(
+  Options.Builder()
+    .cameraFlashMode(CameraMetadata.FLASH_MODE_TORCH)
+    .build()
+)
+```
+or
+```
+barcodeView.setCameraFlashMode(CameraMetadata.FLASH_MODE_TORCH)
 ```
 
 ## Barcode Formats
