@@ -18,6 +18,7 @@
   * [Logging](https://github.com/brightec/KBarcode/wiki/Reference#logging)
   * [Camera Errors](https://github.com/brightec/KBarcode/wiki/Reference#camera-errors)
   * [Camera Facing](https://github.com/brightec/KBarcode/wiki/Reference#camera-facing)
+  * [Camera Flash Mode](https://github.com/brightec/KBarcode/wiki/Reference#camera-flash-mode)
   * [Barcode Formats](https://github.com/brightec/KBarcode/wiki/Reference#barcode-formats)
   * [Minimum Barcode Width](https://github.com/brightec/KBarcode/wiki/Reference#minimum-barcode-width)
   * [Scale Type](https://github.com/brightec/KBarcode/wiki/Reference#scale-type)
