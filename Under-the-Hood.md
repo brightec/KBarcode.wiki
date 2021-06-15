@@ -39,9 +39,11 @@ Within `fun onConfigured(session: CameraCaptureSession)` of your callback, you w
 
 ## Recognising a Barcode
 
-We use Firebase MLKit to do barcode detection. See [Firebase docs](https://firebase.google.com/docs/ml-kit/read-barcodes) for more information on this.
+We use MLKit to do barcode detection. See [Google docs](https://developers.google.com/ml-kit/vision/barcode-scanning) for more information on this.
 
-In order to make the code more understandable (and separate concerns), we have mimicked the structure of the [Firebase sample](https://github.com/firebase/quickstart-android/tree/master/mlkit) by providing an interface (`VisionImageProcessorSingle`), base (`VisionImageProcessorSingleBase`) and barcode implementation (`BarcodeProcessorSingle`). The combination of these keep track of whats currently being processed, call into firebase to process the frame and report back the results in an abstracted manner.
+_We used to use Firebase MLKit before it was deprecated in favour of Google MLKit. So some architecture may be informed by that._
+
+In order to make the code more understandable (and separate concerns), we have provided an interface (`ImageProcessor`), base (`ImageProcessorBase`) and a barcode implementation (`BarcodeImageProcessor`). The combination of these keep track of whats currently being processed, call into MLKit to process the frame and report back the results in an abstracted manner.
 
 We call into these classes from the `Camera2Source` by adding an `ImageReader` surface to the session request. Then using an `OnImageAvailableListener`, we check if a frame is still currently being processed. If it is we just drop the frame (knowing another will be along in a minute anyway) or request that that frame be processed. Using two callbacks, `onBarcodeListener` and `onImageProcessed` we pass the results back and ensure that any frame get closed, ensuring we don't leak any resources.
 
@@ -55,7 +57,7 @@ val configs = characteristics.get(CameraCharacteristics.SCALER_STREAM_CONFIGURAT
 val sizes = configs.getOutputSizes(IMAGE_FORMAT)
 ```
 
-For the `IMAGE_FORMAT` we use `ImageFormat.YUV_420_888`, which Firebase recommend.
+For the `IMAGE_FORMAT` we use `ImageFormat.YUV_420_888`, which Google recommend.
 
 To choose a size requires two considerations:
 
@@ -87,32 +89,15 @@ See `_Int.getMinWidth()` for the minimum widths for specific barcode formats.
 
 ### Rotation
 
-To help Firebase process the frame they require a rotation to passed into `FirebaseVisionImage.fromMediaImage(image, rotation)`. To calculate this rotation we have to use two pieces of information:
+To help Google process the frame they require a rotation to be passed into `InputImage.fromMediaImage(image, rotation)`. To calculate this rotation we have to use three pieces of information:
 
 -   The devices orientation, which way up the user is holding the phone.
 -   The camera sensor orientation
+-   The facing direction of the camera
 
 When device manufacturers build their phones they sometimes mount the camera sensors in different orientations (typically at 90 or 270 degrees) to help them manage the minimal space available inside the phone.
 
-See `Camera2Source.getRotationCompensation()` and [Firebase Docs](https://firebase.google.com/docs/ml-kit/android/read-barcodes#2-run-the-barcode-detector) for the code and more information.
-
-### Differences with Firebase Sample
-
-#### VisionImageProcessorSingleBase vs VisionProcessorBase
-
-Although we have mimicked the structure of the [Firebase sample](https://github.com/firebase/quickstart-android/tree/master/mlkit), there are some notable differences in our implementations.
-
-You can think of their [VisionProcessorBase](https://github.com/firebase/quickstart-android/blob/master/mlkit/app/src/main/java/com/google/firebase/samples/apps/mlkit/kotlin/VisionProcessorBase.kt) as our VisionImageProcessorContinuousBase. They continuously process frames (whether they have changed or not) and ultimately result in a graphical overlay on the screen.
-
-In our VisionImageProcessorSingleBase we only process the frames we are given, and wont process the same frame again. The reason we have gone for this approach is that we didn't want our library to assume you want a graphical overlay. In fact for our original use case we didn't. So we refactored the Firebase example approach to better suit our needs, whilst hopefully not limiting that use case.
-
-#### process(Image, FrameMetadata)
-
-We added a method to the interface `VisionImageProcessorSingle` (`VisionImageProcessor` in the Firebase sample):
-```
-fun process(image: Image, frameMetadata: FrameMetadata)
-```
-This method is almost identical to the existing `process` methods, just instead of a `Bitmap` or `ByteBuffer` we use an `android.media.Image` to to create a `FirebaseVisionImage`.
+See `BarcodeScanner.getRotationCompensation()` and [Google Docs](https://developers.google.com/ml-kit/vision/barcode-scanning/android#using-a-media.image) for the code and more information.
 
 ## Camera Configuration
 
@@ -149,7 +134,7 @@ It has responsibility for managing the `SurfaceView` which renders the preview, 
 
 ### BarcodeScanner
 
-This class manages the connection between the `CameraSource` and `BarcodeProcessorSingle`. It also manages the connection with any additional surfaces passed in, for example the `SurfaceView` that the `BarcodeView` passes in.
+This class manages the connection between the `CameraSource` and `BarcodeImageProcessor`. It also manages the connection with any additional surfaces passed in, for example the `SurfaceView` that the `BarcodeView` passes in.
 
 Some users may wish to interact directly with this class, if they have a special use case.
 
@@ -157,6 +142,6 @@ Some users may wish to interact directly with this class, if they have a special
 
 This class is responsible for managing the camera. For more information on the camera implementation see above.
 
-### BarcodeProcessorSingle
+### BarcodeImageProcessor
 
 This class is responsible for managing the processing of barcodes. For more information on the this see above.
