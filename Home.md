@@ -59,7 +59,7 @@ barcodeView.setOptions(
       )
     )
     .barcodesSort(null)
-    .scaleType(BarcodeView.CENTER_INSIDE)
+    .previewScaleType(BarcodeView.CENTER_INSIDE)
     .build()
 )
 frameContainer.addView(barcodeView)

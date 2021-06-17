@@ -264,11 +264,11 @@ or
 barcodeView.setMinBarcodeWidth(100)
 ```
 
-## Scale Type
+## Preview Scale Type
 
 You can set different scale types on the preview shown within the `BarcodeView`
 ```
-app:scaleType="centerInside"
+app:previewScaleType="centerInside"
 ```
 
 Available values: `centerInside` or `centerCrop`
@@ -277,13 +277,13 @@ or
 ```
 barcodeView.setOptions(
   Options.Builder()
-    .scaleType(BarcodeView.CENTER_INSIDE)
+    .previewScaleType(BarcodeView.CENTER_INSIDE)
     .build()
 )
 ```
 or
 ```
-barcodeView.setScaleType(BarcodeView.CENTER_INSIDE)
+barcodeView.setPreviewScaleType(BarcodeView.CENTER_INSIDE)
 ```
 
 ### Center Inside
