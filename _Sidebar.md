@@ -26,6 +26,7 @@
 * [Sample](https://github.com/brightec/KBarcode/wiki/Sample)
   * [Getting Started](https://github.com/brightec/KBarcode/wiki/Sample#getting-started)
   * [Examples](https://github.com/brightec/KBarcode/wiki/Sample#examples)
+  * [CameraX Example](https://github.com/brightec/KBarcode/wiki/Sample#camerax-example)
 * [Troubleshooting](https://github.com/brightec/KBarcode/wiki/Troubleshooting)
   * [Android Support Library Version](https://github.com/brightec/KBarcode/wiki/Troubleshooting#android-support-library-version)
 * [Under the Hood](https://github.com/brightec/KBarcode/wiki/Under-the-Hood)
