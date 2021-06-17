@@ -22,6 +22,7 @@
   * [Barcode Formats](https://github.com/brightec/KBarcode/wiki/Reference#barcode-formats)
   * [Minimum Barcode Width](https://github.com/brightec/KBarcode/wiki/Reference#minimum-barcode-width)
   * [Scale Type](https://github.com/brightec/KBarcode/wiki/Reference#scale-type)
+  * [Clear Focus Delay](https://github.com/brightec/KBarcode/wiki/Reference#clear-focus-delay)
 * [Sample](https://github.com/brightec/KBarcode/wiki/Sample)
   * [Getting Started](https://github.com/brightec/KBarcode/wiki/Sample#getting-started)
   * [Examples](https://github.com/brightec/KBarcode/wiki/Sample#examples)

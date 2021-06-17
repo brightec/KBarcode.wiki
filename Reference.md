@@ -293,3 +293,29 @@ Scale the surface uniformly (maintain its aspect ratio) so that both dimensions 
 ### Center Crop
 
 Scale the surface uniformly (maintain its aspect ratio) so that both dimensions (width and height) of the surface will be equal to or larger than the corresponding dimension of the parent BarcodeView.
+
+## Clear Focus Delay
+
+The `BarcodeView` has a tap to focus feature, which clears the selected focus after a period of time. This provides the optimal user experience.
+
+That period of time is customisable should your use case require something different.
+```
+app:clearFocusDelay="2000"
+```
+
+Available values: `never` or a numeric value representing milliseconds
+
+Setting the delay to `never`, will mean the camera remains focused wherever the user taps indefinitely.
+
+or
+```
+barcodeView.setOptions(
+  Options.Builder()
+    .clearFocusDelay(BarcodeView.CLEAR_FOCUS_DELAY_DEFAULT)
+    .build()
+)
+```
+or
+```
+barcodeView.setClearFocusDelay(BarcodeView.CLEAR_FOCUS_DELAY_DEFAULT)
+```

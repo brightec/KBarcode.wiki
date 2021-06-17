@@ -118,6 +118,24 @@ builder.set(CaptureRequest.FEATURE_CONST, value)
 
 For a barcode scanner, we want the camera to continually seek the correct focus, therefore using `CONTROL_AF_MODE_CONTINUOUS_PICTURE` is a good option, if it's available.
 
+### Tap to Focus
+
+In combination with auto focus, we have also implemented a tap to focus feature. This allows the user to tap on the view and the camera will try to focus where the user has tapped.
+
+This is a very complex feature and requires a few main steps:
+- Recognise that the user has tapped on the screen. This is achieved with an `OnTouchListener` on the `SurfaceView`.
+- Translate the users tap into coordinates which are relative to the camera sensor. This involves using the device rotation, camera sensor rotation, camera facing and camera sensor array. See `BarcodeScanner.calculateFocusRegions()`.
+- Cancel the ongoing repeating request (used for preview and image analysis); `session.stopRepeating()`.
+- Cancel any previous focus requests. This requires making a single capture request passing `CameraMetadata.CONTROL_AF_TRIGGER_CANCEL`.
+- Create a focus request. This is a single capture request with some specific focus related settings, including the coordinates calculated above. Primarily `CameraMetadata.CONTROL_AF_TRIGGER_START` and `CaptureRequest.CONTROL_AF_REGIONS`.
+- Once the focus request has completed, restart the repeating request, passing the same coordinates.
+- After a delay;
+- Cancel the ongoing repeating request, as above.
+- Cancel the focus request, as above.
+- Restart the repeating request without the specific coordinates.
+
+See https://github.com/brightec/KBarcode/pull/43 for more code details.
+
 ## Architecture
 
 <div align="center">
